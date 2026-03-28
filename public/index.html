@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gujarat Business Finder - Professional</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="wrapper">
+        <header class="main-header">
+            <div class="container">
+                <h1><span class="icon">🏢</span> Gujarat Business Finder</h1>
+                <p class="subtitle">Professional B2B Lead Generation Platform</p>
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- Search Panel -->
+            <section class="search-panel card">
+                <h2 class="card-title">Search Parameters</h2>
+                <form id="searchForm" class="search-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <select id="state" required>
+                                <option value="">Select State</option>
+                                <option value="Gujarat">Gujarat</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <select id="city" required disabled>
+                                <option value="">Select City</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="area">Area / Locality</label>
+                            <select id="area" required disabled>
+                                <option value="">Select Area</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="businessType">Business Category</label>
+                            <input type="text" id="businessType" placeholder="e.g., Textile Manufacturer, Engineering Works, Chemical Supplier" required>
+                            <small>Be specific for better results</small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="maxResults">Number of Leads</label>
+                            <input type="number" id="maxResults" min="1" max="50" value="15" required>
+                        </div>
+                        <div class="form-group action-group">
+                            <button type="submit" class="btn-primary">
+                                <span class="btn-icon">🔍</span> Search Businesses
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Results Panel -->
+            <section id="resultsPanel" class="results-panel card" style="display: none;">
+                <div class="results-header">
+                    <h2 class="card-title">Search Results</h2>
+                    <div class="results-actions">
+                        <span id="resultCount" class="badge"></span>
+                        <button id="exportBtn" class="btn-secondary">
+                            <span class="btn-icon">📥</span> Export CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Company Name</th>
+                                <th>Contact Person</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Website</th>
+                                <th>Location</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay">
+            <div class="loader">
+                <div class="spinner"></div>
+                <p>Searching businesses...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
